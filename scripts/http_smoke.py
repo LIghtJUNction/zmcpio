@@ -11,7 +11,11 @@ from urllib.parse import urlsplit
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 subprocess.run(["cargo", "build", "--locked", "--features", "std", "--example", "mcp_http"], cwd=ROOT, check=True)
-EXE = ROOT / "target" / "debug" / "examples" / ("mcp_http.exe" if sys.platform == "win32" else "mcp_http")
+metadata = json.loads(subprocess.check_output(
+    ["cargo", "metadata", "--locked", "--no-deps", "--format-version=1"],
+    cwd=ROOT, text=True, timeout=60,
+))
+EXE = pathlib.Path(metadata["target_directory"]) / "debug" / "examples" / ("mcp_http.exe" if sys.platform == "win32" else "mcp_http")
 VERSION = "2026-07-28"
 
 
