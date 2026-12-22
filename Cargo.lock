@@ -10,7 +10,7 @@ source = "git+https://github.com/LIghtJUNction/z64.git#354a5e0359e3f8c51adab53a6
 [[package]]
 name = "zcall"
 version = "0.4.4"
-source = "git+https://github.com/LIghtJUNction/zcall.git#2d5b8366685b5967dd4217a42f1b71094a3856af"
+source = "git+https://github.com/LIghtJUNction/zcall.git#2dd17687e21956614e103e8e1d9f773a8d9b573d"
 dependencies = [
  "zconv",
 ]
